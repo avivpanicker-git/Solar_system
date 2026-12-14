@@ -87,16 +87,3 @@ pygame.quit()
 
 
 
-def update_body_pos(body_pos,body_velocity,body_mass,attracting_mass,attracting_pos,dt):
-    body_x = body_pos[0]
-    body_y = body_pos[1]
-    body_vx = body_velocity[0]
-    body_vy = body_velocity[1]
-    x_acceleration,y_acceleration = calc_acceleration(body_mass, attracting_mass,body_pos,attracting_pos)
-    body_vx += x_acceleration * dt     #v = u + at
-    body_vy += y_acceleration * dt     
-    body_x += body_vx * dt             #s = vt
-    body_y += body_vy * dt
-    body_pos = (body_x,body_y)
-    body_velocity = (body_vx,body_vy)
-    return body_pos , body_velocity
